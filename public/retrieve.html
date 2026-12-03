@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retrieve Exercises | Exercise Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Exercise Tracker</h1>
+    <nav><a href="index.html">Home</a><a href="create.html">Create</a><a href="retrieve.html">Retrieve</a><a href="update.html">Update</a><a href="delete.html">Delete</a></nav>
+    <h2>Retrieve Exercises</h2>
+    <button id="load" type="button">Load Exercises</button><p id="message" role="status"></p>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Type</th><th>Duration</th><th>Calories</th><th>Effort</th><th>Comments</th></tr></thead><tbody id="exerciseRows"></tbody></table></div>
+  </main>
+  <script>const message=document.getElementById('message'); const rows=document.getElementById('exerciseRows');
+  async function loadExercises(){
+    message.textContent='Loading...';rows.replaceChildren();
+    try {const res=await fetch('/retrieve');if(!res.ok) throw new Error('Could not retrieve exercises.');
+      const exercises=await res.json();if(!Array.isArray(exercises)) throw new Error('Unexpected server response.');
+      message.textContent=exercises.length?'':'No exercises found.';
+      for(const exercise of exercises){const row=document.createElement('tr');
+        for(const key of ['exerciseid','type','duration','calories','effort','comments']){const cell=document.createElement('td');cell.textContent=exercise[key]??'';row.appendChild(cell);}rows.appendChild(row);}
+    }catch(err){message.textContent=err.message;}
+  }
+  document.getElementById('load').addEventListener('click',loadExercises); loadExercises();</script>
+</body>
+</html>

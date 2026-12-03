@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Exercise | Exercise Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Exercise Tracker</h1>
+    <nav><a href="index.html">Home</a><a href="create.html">Create</a><a href="retrieve.html">Retrieve</a><a href="update.html">Update</a><a href="delete.html">Delete</a></nav>
+    <h2>Update Exercise</h2>
+    <label for="searchId">Exercise ID</label><input id="searchId"><button id="find" type="button">Find Exercise</button>
+    <form id="exerciseForm" hidden><label for="exerciseid">Exercise ID</label><input id="exerciseid" name="exerciseid" readonly required>
+      <label for="type">Exercise Type</label><input id="type" name="type" required>
+      <label for="duration">Duration (minutes)</label><input id="duration" name="duration" type="number" min="0" required>
+      <label for="calories">Calories Burned</label><input id="calories" name="calories" type="number" min="0" required>
+      <label for="effort">Effort Level</label><select id="effort" name="effort" required><option value="">Select effort</option><option>Low</option><option>Medium</option><option>High</option></select>
+      <label for="comments">Comments</label><textarea id="comments" name="comments" rows="3"></textarea>
+      <button type="submit">Save Changes</button></form><p id="message" role="status"></p>
+  </main>
+  <script>const form=document.getElementById('exerciseForm');const message=document.getElementById('message');
+  document.getElementById('find').addEventListener('click', async()=>{
+    const id=document.getElementById('searchId').value.trim();form.hidden=true;
+    if(!id){message.textContent='Enter an Exercise ID.';return;}
+    try{const res=await fetch('/retrieve-one/'+encodeURIComponent(id));if(!res.ok)throw new Error('Exercise not found.');
+      const exercise=await res.json();if(!exercise||!exercise.exerciseid)throw new Error('Exercise not found.');
+      for(const key of ['exerciseid', 'type', 'duration', 'calories', 'effort', 'comments'])form.elements[key].value=exercise[key]??'';
+      form.hidden=false;message.textContent='';
+    }catch(err){message.textContent=err.message;}
+  });
+  form.addEventListener('submit',async e=>{e.preventDefault();const exercise = Object.fromEntries(new FormData(form).entries());
+    exercise.duration = Number(exercise.duration); exercise.calories = Number(exercise.calories);
+    try{const res=await fetch('/update',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(exercise)});
+      if(!res.ok)throw new Error('Could not update exercise.');message.textContent='Exercise updated.';
+    }catch(err){message.textContent=err.message;}
+  });</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+body { font-family: Arial, sans-serif; background: #f4f4f4; color: #222; margin: 0; padding: 24px; }
+main { max-width: 720px; margin: 0 auto; background: white; padding: 24px; border: 1px solid #ddd; border-radius: 6px; }
+h1, h2 { text-align: center; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0; }
+nav a { color: #111; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+label { display: block; margin: 12px 0 4px; }
+input, textarea, select { box-sizing: border-box; width: 100%; padding: 9px; font: inherit; border: 1px solid #bbb; border-radius: 3px; }
+button { margin-top: 14px; padding: 10px 18px; background: #222; color: white; border: 0; border-radius: 3px; cursor: pointer; }
+button:hover { background: #444; }
+button:disabled { background: #888; cursor: not-allowed; }
+#message { margin-top: 16px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+th { background: #eee; }
